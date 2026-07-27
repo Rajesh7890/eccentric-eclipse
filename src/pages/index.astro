@@ -1,11 +1,60 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import BuyButton from '../components/BuyButton';
+import StockStatus from '../components/StockStatus.astro';
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Astro Islands TS Demo</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        background-color: #0d0d12;
+        color: #f8fafc;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px 20px;
+      }
+      .product-container {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        background: #1e1e2f;
+        padding: 40px;
+        border-radius: 16px;
+      }
+      .static-badge {
+        background: #334155;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+        text-transform: uppercase;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Astro Islands Architecture (TypeScript)</h1>
+    <p style="color: #94a3b8; margin-bottom: 30px;">
+      Observe the loading behavior. The static shell loads instantly, the Server Island streams in after 2 seconds, and the client-side TSX Island activates once visible.
+    </p>
+
+    <div class="product-container">
+      <div>
+        <span class="static-badge">Static HTML</span>
+        <h2 style="margin: 10px 0;">Supernova Wireless Headphones</h2>
+        <p style="color: #cbd5e1; line-height: 1.6;">
+          Experience unparalleled audio depth with the Supernova series. Features hybrid active noise cancellation, 40-hour battery life, and spatial audio mapping.
+        </p>
+      </div>
+
+      <StockStatus server:defer>
+        <div slot="fallback" style="padding: 20px; border: 2px dashed #475569; border-radius: 12px; background: #1e1e2f;">
+          <p style="color: #94a3b8; margin: 0;">⏱️ Checking real-time stock levels...</p>
+        </div>
+      </StockStatus>
+
+      <BuyButton client:visible />
+    </div>
+  </body>
+</html>

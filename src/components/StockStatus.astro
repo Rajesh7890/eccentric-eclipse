@@ -1,0 +1,15 @@
+---
+// Type the simulated database promise
+await new Promise<void>((resolve) => {
+  setTimeout(resolve, 2000);
+});
+
+const stockRemaining: number = Math.floor(Math.random() * 5) + 1;
+---
+
+<div style="padding: 20px; border: 2px dashed #3b82f6; border-radius: 12px; background: rgba(59,130,246,0.05);">
+  <p style="font-weight: bold; margin: 0 0 5px 0;">⚡ Server Island (Live Stock)</p>
+  <p style="color: #ef4444; font-weight: bold; margin: 0;">
+    🔥 Only {stockRemaining} units left in stock! (Fetched live from server)
+  </p>
+</div>
