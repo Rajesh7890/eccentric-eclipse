@@ -1,0 +1,14 @@
+---
+const { delay } = Astro.props;
+// Simulating a slow database query or 3rd party API call
+await new Promise((resolve) => setTimeout(resolve, delay || 3000));
+
+const posts = ['Post 1', 'Post 2', 'Post 3'];
+---
+
+<div style="padding: 20px; background: #1e1e2f; border-radius: 8px;">
+  <h2>📰 Live Feed</h2>
+  <ul>
+    {posts.map((post) => <li>{post}</li>)}
+  </ul>
+</div>

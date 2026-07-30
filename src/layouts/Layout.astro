@@ -1,23 +1,41 @@
+---
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <title>{title}</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        background: #0d0d12;
+        color: #f8fafc;
+        max-width: 600px;
+        margin: 50px auto;
+        padding: 20px;
+      }
+      .card {
+        background: #1e1e2f;
+        padding: 24px;
+        border-radius: 12px;
+        border: 1px solid #334155;
+      }
+    </style>
+  </head>
+  <body>
+		<main>
+			<div class="card">
+				<slot /> <!-- content will be injected here -->
+			</div>
+		</main>
+		<footer style="padding: 10px;">
+			<p>© 2026 My Website</p>
+		</footer>
+  </body>
 </html>
-
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>

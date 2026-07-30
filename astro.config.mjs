@@ -10,6 +10,9 @@ import node from '@astrojs/node';
 export default defineConfig({
   integrations: [react(), partytown()],
 
+  // Enables on-demand rendering capabilities
+  // output: 'server',
+
   adapter: node({
     mode: 'standalone'
   })

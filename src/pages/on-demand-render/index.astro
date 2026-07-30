@@ -1,0 +1,32 @@
+---
+// Force this page to render on demand (per request)
+export const prerender = false;
+
+import Layout from "../../layouts/Layout.astro";
+
+// 1. Capture request-time data
+const requestTime = new Date().toLocaleTimeString();
+
+// 2. Read query parameters from the URL (e.g., /on-demand-render?name=Alex)
+const url = new URL(Astro.request.url);
+const name = url.searchParams.get('name') || 'Guest';
+
+// 3. Simulate fetching live/dynamic data on each request
+const randomValue = Math.floor(Math.random() * 1000);
+---
+
+<Layout title="On-Demand SSR Demo">
+  <h1>⚡ Live Server Render</h1>
+  <p>Hello, <span class="highlight" style="color: #bc13fe; font-weight: bold;">{name}</span>!</p>
+
+  <hr style="border-color: #334155; margin: 20px 0;" />
+
+  <ul>
+    <li><strong>Generated At:</strong> {requestTime}</li>
+    <li><strong>Random Number:</strong> {randomValue}</li>
+  </ul>
+
+  <p style="color: #94a3b8; font-size: 14px; margin-top: 20px;">
+    💡 <em>Refresh the page or change the URL to <code>?name=YourName</code> to see the server re-render this on demand.</em>
+  </p>
+</Layout>

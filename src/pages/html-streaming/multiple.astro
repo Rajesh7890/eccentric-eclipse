@@ -1,0 +1,16 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SlowFeed from '../../components/SlowFeed.astro';
+---
+
+<Layout title="HTML Streaming Demo (Multiple)">
+  <h1>🚀 My Fast Website Header</h1>
+
+  <main style="padding: 20px;">
+    <p>This content renders instantly!</p>
+
+    <SlowFeed delay={1000} />
+    <SlowFeed delay={2000} />
+    <SlowFeed delay={3000} />
+  </main>
+</Layout>
